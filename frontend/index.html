@@ -1,0 +1,105 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Management Frontend</title>
+  <link rel="stylesheet" href="/frontend/styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Order Management Suite</span>
+        <h1>Order Management</h1>
+        <p>Browse products, reserve stock, and place orders with a live inventory view.</p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn ghost" href="/docs" target="_blank" rel="noreferrer">API Docs</a>
+        <a class="btn" href="/health" target="_blank" rel="noreferrer">System Health</a>
+        <button id="reloadBtn" class="btn ghost">Reload Products</button>
+      </div>
+    </header>
+
+    <section id="statusBox" class="status hidden"></section>
+
+    <section class="layout">
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Products</h2>
+            <p class="muted">Search by name, SKU, or category.</p>
+          </div>
+          <div class="panel-actions">
+            <input id="searchInput" type="search" placeholder="Search inventory" />
+            <input id="bulkFile" class="file-input" type="file" accept=".xlsx,.xls" />
+            <button id="bulkUploadBtn" class="btn ghost" type="button">Bulk Upload</button>
+          </div>
+        </div>
+        <div id="productsGrid" class="grid"></div>
+      </section>
+
+      <aside class="panel side cart-panel">
+        <h2>Cart</h2>
+        <div id="cartItems" class="stack"></div>
+        <div class="total-row">
+          <span>Total</span>
+          <strong id="cartTotal">$0.00</strong>
+        </div>
+        <div class="row">
+          <a class="btn" href="#checkout">Place Order</a>
+        </div>
+      </aside>
+    </section>
+
+    <section class="panel checkout" id="checkout">
+      <h2>Checkout</h2>
+      <form id="checkoutForm" class="checkout-form">
+        <label>Name<input name="customer_name" required /></label>
+        <label>Email<input name="customer_email" type="email" required /></label>
+        <label>Phone<input name="customer_phone" required /></label>
+        <label>Address<textarea name="shipping_address" required></textarea></label>
+        <button class="btn" type="submit">Place Order</button>
+      </form>
+    </section>
+
+    <section class="panel orders" id="orders">
+      <div class="panel-head">
+        <div>
+          <h2>Orders</h2>
+          <p class="muted">Placed orders with CRUD actions.</p>
+        </div>
+        <div class="panel-actions">
+          <select id="ordersFilter">
+            <option value="all">All statuses</option>
+            <option value="pending">pending</option>
+            <option value="confirmed">confirmed</option>
+            <option value="shipped">shipped</option>
+            <option value="delivered">delivered</option>
+            <option value="cancelled">cancelled</option>
+            <option value="exchanged">exchanged</option>
+          </select>
+          <button id="ordersRefresh" class="btn ghost" type="button">Refresh</button>
+        </div>
+      </div>
+      <div id="ordersList" class="table"></div>
+    </section>
+
+    <section class="panel lookup">
+      <h2>Find Order</h2>
+      <form id="lookupForm" class="lookup-form">
+        <input name="order_number" placeholder="Enter order number" required />
+        <button class="btn ghost" type="submit">Find</button>
+      </form>
+      <pre id="lookupResult" class="result"></pre>
+      <form id="lookupEmailForm" class="lookup-form">
+        <input name="order_email" type="email" placeholder="Search by customer email" required />
+        <button class="btn ghost" type="submit">Search Email</button>
+      </form>
+      <pre id="lookupEmailResult" class="result"></pre>
+    </section>
+  </main>
+
+  <script src="/frontend/app.js"></script>
+</body>
+</html>

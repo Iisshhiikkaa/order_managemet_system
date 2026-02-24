@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+.env
+order_management.db
+frontend/react-app/node_modules/
+frontend/react-app/dist/
+frontend/react-app/.vite/
+*.log
+.DS_Store
